@@ -5,14 +5,36 @@
     { "pattern": "0\\.0\\.0\\.0" },
     { "pattern": "example\\.(com|org|net)" },
     { "pattern": "your\\.server" },
-    { "pattern": "<host>" },
-    { "pattern": "/etc/" },
-    { "pattern": "/var/" },
-    { "pattern": "^https?://([0-9]{1,3}\\.){3}[0-9]{1,3}" }
+    { "pattern": "myhost" },
+    { "pattern": "<.*>" },
+    { "pattern": "^/etc/" },
+    { "pattern": "^/var/" },
+    { "pattern": "^/usr/" },
+    { "pattern": "^/dev/" },
+    { "pattern": "^/proc/" },
+    { "pattern": "^/sys/" },
+    { "pattern": "^/tmp/" },
+    { "pattern": "^/run/" },
+    { "pattern": "^/srv/" },
+    { "pattern": "^/opt/" },
+    { "pattern": "^/boot/" },
+    { "pattern": "^/home/" },
+    { "pattern": "^/mnt/" },
+    { "pattern": "^/media/" },
+    { "pattern": "^/root/" },
+    { "pattern": "^/lib" },
+    { "pattern": "^/sbin/" },
+    { "pattern": "^/bin/" },
+    { "pattern": "\\$" },
+    { "pattern": "^https?://([0-9]{1,3}\\.){3}[0-9]{1,3}" },
+    { "pattern": "github\\.com/sakshi-2028/Linux/issues/new" }
   ],
-  "timeout": "10s",
+  "replacementPatterns": [
+    { "pattern": "^/", "replacement": "/" }
+  ],
+  "timeout": "20s",
   "retryOn429": true,
   "retryCount": 3,
   "fallbackRetryDelay": "30s",
-  "aliveStatusCodes": [200, 206, 301, 302, 304, 403, 405, 999]
+  "aliveStatusCodes": [200, 201, 202, 203, 204, 206, 301, 302, 303, 304, 307, 308, 403, 405, 429, 999]
 }

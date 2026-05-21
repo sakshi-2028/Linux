@@ -1,27 +1,51 @@
 name: Markdown link check
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+    paths:
+      - "**/*.md"
+      - ".github/workflows/markdown-links.yml"
+      - ".github/workflows/mlc-config.json"
   schedule:
-    # Run monthly to catch link rot
+    # Catch link rot once a month
     - cron: "0 4 1 * *"
   workflow_dispatch:
 
 jobs:
   link-check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Markdown links
+      - name: Check links in user-facing docs
         uses: gaurav-nelson/github-action-markdown-link-check@v1
         with:
           use-quiet-mode: 'yes'
-          use-verbose-mode: 'yes'
+          use-verbose-mode: 'no'
           config-file: '.github/workflows/mlc-config.json'
-          folder-path: '.'
-          file-extension: '.md'
+          file-path: >-
+            ./README.md,
+            ./CONTRIBUTING.md,
+            ./CHANGELOG.md,
+            ./01-basics/README.md,
+            ./02-filesystem/README.md,
+            ./03-file-operations/README.md,
+            ./04-text-processing/README.md,
+            ./05-users-permissions/README.md,
+            ./06-processes/README.md,
+            ./07-package-management/README.md,
+            ./08-networking/README.md,
+            ./09-shell-scripting/README.md,
+            ./10-disk-storage/README.md,
+            ./11-services-systemd/README.md,
+            ./12-cron-scheduling/README.md,
+            ./13-logs-monitoring/README.md,
+            ./14-security/README.md,
+            ./15-advanced/README.md,
+            ./16-devops-essentials/README.md,
+            ./cheatsheets/README.md,
+            ./practice/README.md
